@@ -7,95 +7,50 @@
   <title>動画まとめ | 4846 DATABASE</title>
   <style>
     :root {
-      --bg: #f5f6f8;
-      --surface: #ffffff;
-      --text: #20242b;
-      --muted: #68717d;
-      --line: #e3e6eb;
-      --accent: #a71936;
-      --accent-dark: #7f1028;
-      --soft: #f8edf0;
+      --bg: #f5f6f8; --surface: #fff; --text: #20242b; --muted: #68717d;
+      --line: #e3e6eb; --accent: #a71936; --accent-dark: #7f1028;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
-      line-height: 1.7;
-    }
+    body { margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif; line-height: 1.7; }
     a { color: inherit; }
-    .site-header {
-      background: #17191e;
-      color: #fff;
-      border-bottom: 3px solid var(--accent);
-    }
-    .header-inner, main, .footer-inner {
-      width: min(1100px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-    .header-inner {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
+    .site-header { background: #17191e; color: #fff; border-bottom: 3px solid var(--accent); }
+    .header-inner, main, .footer-inner { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    .header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { color: #fff; text-decoration: none; font-weight: 800; letter-spacing: .08em; font-size: 1.08rem; }
     .brand span { color: #f0a9b8; }
     nav { display: flex; gap: 22px; flex-wrap: wrap; }
     nav a { color: #e3e5e9; font-size: .9rem; text-decoration: none; }
     nav a:hover { color: #fff; }
-    .hero {
-      background: linear-gradient(120deg, #252831, #471526);
-      color: white;
-      padding: 58px 24px 54px;
-    }
+    .hero { background: linear-gradient(120deg, #252831, #471526); color: #fff; padding: 58px 24px 54px; }
     .hero-inner { width: min(1100px, 100%); margin: 0 auto; }
-    .eyebrow {
-      color: #f0a9b8;
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .18em;
-      margin: 0 0 14px;
-    }
+    .eyebrow { color: #f0a9b8; font-size: .78rem; font-weight: 800; letter-spacing: .18em; margin: 0 0 14px; }
     h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2; margin: 0; letter-spacing: .03em; }
-    .hero p { color: #e3d9dd; max-width: 650px; margin: 18px 0 0; }
+    .hero p { color: #e3d9dd; max-width: 700px; margin: 18px 0 0; }
     main { padding: 42px 0 72px; }
-    .section-heading { margin-bottom: 18px; }
+    .section-heading { margin: 0 0 18px; }
     .section-heading .eyebrow { color: var(--accent); margin-bottom: 4px; }
     h2 { font-size: 1.4rem; margin: 0; }
     .section-description { color: var(--muted); margin: 6px 0 0; font-size: .94rem; }
-    .list-wrap {
-      overflow-x: auto;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
+    .list-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; min-width: 520px; }
-    th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--line); }
+    th, td { padding: 13px 20px; text-align: left; border-bottom: 1px solid var(--line); }
     th { background: #f8f8fa; color: #4e5661; font-size: .88rem; font-weight: 700; }
     tbody tr:last-child td { border-bottom: 0; }
     td.date { width: 150px; white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
     td.title a { color: var(--accent); font-weight: 700; text-decoration: none; }
     td.title a:hover { color: var(--accent-dark); text-decoration: underline; }
     .unlinked { color: var(--text); }
-    .back-link {
-      display: inline-block;
-      margin-top: 24px;
-      color: var(--accent);
-      font-weight: 700;
-      text-decoration: none;
-    }
+    .group-heading { margin: 42px 0 18px; padding: 15px 20px; border-left: 4px solid var(--accent);
+      background: #fff; border-radius: 8px; font-size: 1.2rem; font-weight: 800; }
+    .back-link { display: inline-block; margin-top: 24px; color: var(--accent); font-weight: 700; text-decoration: none; }
     .back-link:hover { color: var(--accent-dark); text-decoration: underline; }
     footer { background: #17191e; color: #aeb4bd; padding: 24px 0; font-size: .8rem; }
     .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     @media (max-width: 650px) {
       .header-inner { align-items: flex-start; flex-direction: column; padding: 16px 0; gap: 10px; }
-      nav { gap: 12px 18px; }
-      .hero { padding: 48px 20px; }
-      main { padding-top: 34px; }
-      th, td { padding: 13px 14px; }
+      nav { gap: 12px 18px; } .hero { padding: 48px 20px; } main { padding-top: 34px; }
+      th, td { padding: 12px 14px; }
     }
   </style>
 </head>
@@ -109,7 +64,6 @@
       </nav>
     </div>
   </header>
-
   <section class="hero">
     <div class="hero-inner">
       <p class="eyebrow">DATABASE / MOVIES</p>
@@ -117,22 +71,16 @@
       <p>まとめ動画のタイトルと追加日を一覧で掲載しています。タイトルをクリックするとYouTubeの動画が開きます。</p>
     </div>
   </section>
-
   <main>
     <section>
       <div class="section-heading">
-        <p class="eyebrow">VIDEO LIST</p>
-        <h2>動画一覧</h2>
-        <p class="section-description">追加日順などの並び替えは行わず、登録した順に掲載しています。</p>
+        <p class="eyebrow">MEMBER MOVIES</p>
+        <h2>メンバー別まとめ</h2>
+        <p class="section-description">動画タイトルをクリックすると、YouTubeの動画を別タブで開きます。URLや追加日が未登録の項目は、後から追記できます。</p>
       </div>
       <div class="list-wrap">
         <table>
-          <thead>
-            <tr>
-              <th scope="col">タイトル</th>
-              <th scope="col">追加日</th>
-            </tr>
-          </thead>
+          <thead><tr><th scope="col">タイトル</th><th scope="col">追加日</th></tr></thead>
           <tbody>
             <tr>
               <td class="title"><a href="https://youtu.be/NyW8hl5aPBY" target="_blank" rel="noopener noreferrer">西潟茉莉奈「後輩と絡む」集 Part1</a></td>
@@ -142,14 +90,398 @@
               <td class="title"><a href="https://youtu.be/1f5ip6jyj-g" target="_blank" rel="noopener noreferrer">西潟茉莉奈「後輩と絡む」集 Part2</a></td>
               <td class="date">26/5/4</td>
             </tr>
-            <!-- URLが分かったら、下のタイトルを <a href="YouTubeのURL" target="_blank" rel="noopener noreferrer">タイトル</a> の形に変更してください。 -->
             <tr>
               <td class="title"><span class="unlinked">西潟茉莉奈「後輩と絡む」集 Part3</span></td>
-              <td class="date">—</td>
+              <td class="date"></td>
             </tr>
             <tr>
               <td class="title"><span class="unlinked">西潟茉莉奈「年齢いじりにも負けない」集 Part1</span></td>
               <td class="date">25/11/2</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/UArAPe4JmWA" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2025 Part1（1/4～2/8）</a></td>
+              <td class="date">25/11/3</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/b9bRZ3bR2Rw" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2025 Part2（2/11～3/9）</a></td>
+              <td class="date">25/11/3</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/XUjP0lLaYJs" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2025 Part3（3/10～3/30）</a></td>
+              <td class="date">25/11/3</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/Wr5lCj67fOQ" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2025 Part4（4/3～4/13）</a></td>
+              <td class="date">25/11/3</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/h50csOXsKUY" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2025 Part5（4/19～5/11）</a></td>
+              <td class="date">25/11/6</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/_ZwnOF1OytY" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2025 Part6（5/18～6/1）</a></td>
+              <td class="date">25/11/6</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/X-AB3c8e_iE" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2025 Part7（6/15～6/21）</a></td>
+              <td class="date">25/11/6</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/h5dV3gNldyo" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2025 Part8（6/22～7/5）</a></td>
+              <td class="date">25/11/6</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/VF9Z88pcBx4" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2025 Part9（7/12～7/13）</a></td>
+              <td class="date">25/11/6</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/eq5CCPqyUGw" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2025 Part10（7/30～8/24）</a></td>
+              <td class="date">25/11/6</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/D_dMIW01r8k" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2025 Part11（9/4～10/19昼）</a></td>
+              <td class="date">25/12/1</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/G3tkWBxvWE4" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2025 Part12（10/19夜～11/8夜）</a></td>
+              <td class="date">26/1/29</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/tHqYc0QHAs8" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2025 Part13（11/12夜～11/29夜）</a></td>
+              <td class="date">26/1/29</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/WVkWVeJXPUY" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2025 Part14（11/30夜～12/27夜）</a></td>
+              <td class="date">26/1/29</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/-7W9Kh6kzSA" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2026 Part1（1/8夜～2/8夜）</a></td>
+              <td class="date">26/3/26</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/d7Ah9R6tBmo" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2026 Part2（2/8夜～3/22）</a></td>
+              <td class="date">26/4/16</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/VJUWrIxd7s4" target="_blank" rel="noopener noreferrer">佐藤海里 自己紹介集2026 Part3（2/11夜～4/26昼）</a></td>
+              <td class="date">26/6/9</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/3xyqrCspmcI" target="_blank" rel="noopener noreferrer">藤崎未夢「あま～～い」集 Part1</a></td>
+              <td class="date">25/11/15</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/zFZ2Jsptbkw" target="_blank" rel="noopener noreferrer">佐藤海里＆三村妃乃 名コンビ集 Part1</a></td>
+              <td class="date">26/7/26</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/ARjZ5Syi9io" target="_blank" rel="noopener noreferrer">佐藤海里＆三村妃乃 名コンビ集 Part2</a></td>
+              <td class="date">26/7/26</td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">佐藤海里＆三村妃乃 名コンビ集 Part3</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">佐藤海里＆三村妃乃 名コンビ集 Part4</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/T8_ZSvkVCws" target="_blank" rel="noopener noreferrer">大塚七海「メンバーにいい顔する」集 Part1</a></td>
+              <td class="date">25/11/2</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/3L6TdfD9Csc" target="_blank" rel="noopener noreferrer">大塚七海 集 Part2</a></td>
+              <td class="date">26/2/1</td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">喜多花恵 集 Part1</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/2ad6Cwytp_4" target="_blank" rel="noopener noreferrer">北村優羽「ポンコツ天使」集 Part1</a></td>
+              <td class="date">25/11/18</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/oZPzZlXJ6Cw" target="_blank" rel="noopener noreferrer">北村優羽「ポンコツ天使」集 Part2</a></td>
+              <td class="date">26/7/26</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/hkPDso7Yqms" target="_blank" rel="noopener noreferrer">木本優菜 爆笑集2024</a></td>
+              <td class="date">25/11/3</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/uys2qW9bwSI" target="_blank" rel="noopener noreferrer">木本優菜 爆笑集2025</a></td>
+              <td class="date">26/7/20</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/CivHlrCF-Is" target="_blank" rel="noopener noreferrer">杉本萌「ダジャレの女王」集 Part1</a></td>
+              <td class="date">25/12/9</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/XBYe7UtDM0w" target="_blank" rel="noopener noreferrer">杉本萌 集 Part2</a></td>
+              <td class="date">26/5/10</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/7-0Zm5BqtOI" target="_blank" rel="noopener noreferrer">磯崎菜々「自己紹介で色言う」集2025年上半期ver.</a></td>
+              <td class="date">25/11/3</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/Srjob7DdRNw" target="_blank" rel="noopener noreferrer">木本杏菜「れいにゃー大好き杏菜」集Part1</a></td>
+              <td class="date">25/11/2</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/z1z5BkKwMLc" target="_blank" rel="noopener noreferrer">木本杏菜「れいにゃー大好き杏菜」集Part2</a></td>
+              <td class="date">26/2/19</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/arEfnsQe36c" target="_blank" rel="noopener noreferrer">佐藤広花「時の魔術師」集 Part1</a></td>
+              <td class="date">26/2/6</td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">佐藤広花 集 Part2</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">佐藤広花 集 Part3</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/715t2kU99d0" target="_blank" rel="noopener noreferrer">甲斐瑞季 集 Part1</a></td>
+              <td class="date">26/11/13</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/HgD93WliptM" target="_blank" rel="noopener noreferrer">北澤百音 集 Part1</a></td>
+              <td class="date">26/1/29</td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">北澤百音 集 Part2</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/JlEnHUrfXpM" target="_blank" rel="noopener noreferrer">皆川日和「言葉のチョイスが絶妙」集 Part1</a></td>
+              <td class="date">25/11/24</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/IhM1Rkx8Wko" target="_blank" rel="noopener noreferrer">皆川日和 集 Part2</a></td>
+              <td class="date">26/2/9</td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">皆川日和 集 Part3</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/ML2o-eM6quc" target="_blank" rel="noopener noreferrer">木本優菜＆木本杏菜 木本姉妹集 Part1</a></td>
+              <td class="date">25/11/2</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/CrKR176IDqM" target="_blank" rel="noopener noreferrer">木本優菜＆木本杏菜 木本姉妹集 Part2</a></td>
+              <td class="date">25/11/3</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/M4mLViIr_74" target="_blank" rel="noopener noreferrer">木本優菜＆木本杏菜 木本姉妹集 Part3</a></td>
+              <td class="date">25/11/3</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/ScAFatLni9Q" target="_blank" rel="noopener noreferrer">木本優菜＆木本杏菜 木本姉妹集 Part4</a></td>
+              <td class="date">26/2/1</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/iYQ2-fGESOc" target="_blank" rel="noopener noreferrer">木本優菜＆木本杏菜 木本姉妹集 Part5</a></td>
+              <td class="date">26/5/20</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/W-LbvYlQyWg" target="_blank" rel="noopener noreferrer">木本優菜＆木本杏菜 木本姉妹集 Part6</a></td>
+              <td class="date">26/7/25</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="group-heading">～グループ総集編～</h2>
+      <div class="list-wrap">
+        <table>
+          <thead><tr><th scope="col">タイトル</th><th scope="col">追加日</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="title"><a href="https://youtu.be/i3cPHtpTFp0" target="_blank" rel="noopener noreferrer">2025年度版自己紹介 集</a></td>
+              <td class="date">25/11/17</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/WG6zdsvcc28" target="_blank" rel="noopener noreferrer">2025年笑ったMC 集</a></td>
+              <td class="date">25/12/28</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/ymLqhO6tfDU" target="_blank" rel="noopener noreferrer">2026年上半期「好きなシーン・笑った」集 Part1</a></td>
+              <td class="date">26/6/28</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/jGmGw701LNA" target="_blank" rel="noopener noreferrer">2026年上半期「好きなシーン・笑った」集 Part2</a></td>
+              <td class="date">26/11/30</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/6zTmvJT5kds" target="_blank" rel="noopener noreferrer">2026年下半期「好きなシーン・笑った」集 Part1</a></td>
+              <td class="date">26/12/9</td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">2026年下半期「好きなシーン・笑った」集 Part2</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/e_ftW87-DtM" target="_blank" rel="noopener noreferrer">泣いちゃった 集 Part1</a></td>
+              <td class="date">25/11/2</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/ixbsA1JdEuI" target="_blank" rel="noopener noreferrer">泣いちゃった 集 Part2</a></td>
+              <td class="date">26/4/19</td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">泣いちゃった 集 Part3</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/oTqeJmhddyY" target="_blank" rel="noopener noreferrer">後輩のコミュ力 集 Part1</a></td>
+              <td class="date">25/11/2</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/gfLplHQi8Hs" target="_blank" rel="noopener noreferrer">後輩のコミュ力 集 Part2</a></td>
+              <td class="date">26/2/1</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/e3sVl-f8Ml4" target="_blank" rel="noopener noreferrer">後輩のコミュ力 集 Part3</a></td>
+              <td class="date">26/7/26</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/BCPfB0zuvfw" target="_blank" rel="noopener noreferrer">後輩のコミュ力 集 Part4</a></td>
+              <td class="date">26/10/10</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/6nLgZ9CGiTU" target="_blank" rel="noopener noreferrer">先輩と後輩 集 Part1</a></td>
+              <td class="date">25/1/22</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/MoVjFlAjZa4" target="_blank" rel="noopener noreferrer">先輩と後輩 集 Part2</a></td>
+              <td class="date">26/2/23</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/UMfiZhVw5A8" target="_blank" rel="noopener noreferrer">先輩と後輩 集 Part3</a></td>
+              <td class="date">26/5/23</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/z7hQSax6fyQ" target="_blank" rel="noopener noreferrer">先輩と後輩 集 Part4</a></td>
+              <td class="date">26/5/23</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/blOjGeh6JQw" target="_blank" rel="noopener noreferrer">先輩と後輩 集 Part5</a></td>
+              <td class="date">26/5/23</td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">先輩と後輩 集 Part6</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">先輩と後輩 集 Part7</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">先輩と後輩 集 Part8</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">先輩と後輩 集 Part9</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/xh7GZohBjBg" target="_blank" rel="noopener noreferrer">5期生の「もういいかい？まーだだよ」集</a></td>
+              <td class="date">25/11/3</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://www.youtube.com/watch?v=vZmJv2jK85k" target="_blank" rel="noopener noreferrer">メンバーがボケた 集 Part1</a></td>
+              <td class="date">25/12/15</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/Xd67AACMzlc" target="_blank" rel="noopener noreferrer">後輩活躍 集 Part1</a></td>
+              <td class="date">25/12/17</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/vwSoPiReZHU" target="_blank" rel="noopener noreferrer">「劇場10周年記念イベント～前夜祭～」まとめ</a></td>
+              <td class="date">25/1/10</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/wT7VKbFDbsc" target="_blank" rel="noopener noreferrer">NGT48 プチハプニング集2024</a></td>
+              <td class="date">25/11/2</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/SXsAvJsRSG0" target="_blank" rel="noopener noreferrer">NGT48 プチハプニング集2025上半期</a></td>
+              <td class="date">25/11/2</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/XrsCHKcy0uo" target="_blank" rel="noopener noreferrer">各48グループ最後の挨拶まとめ</a></td>
+              <td class="date">25/11/2</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/uBNljyAafUo" target="_blank" rel="noopener noreferrer">ファン監視中 集 Part1</a></td>
+              <td class="date">26/2/12</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/i_dkjlaOGBE" target="_blank" rel="noopener noreferrer">ファン監視中 集 Part2</a></td>
+              <td class="date">26/5/29</td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">ファン監視中 集 Part3</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/NBdsfcX0hKQ" target="_blank" rel="noopener noreferrer">ファンの方あるある 集 Part1</a></td>
+              <td class="date">26/4/16</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/Tz8azQGUhgY" target="_blank" rel="noopener noreferrer">衝撃発言 集 Part1</a></td>
+              <td class="date">26/2/23</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/zqfSPnogwCs" target="_blank" rel="noopener noreferrer">衝撃発言 集 Part2</a></td>
+              <td class="date">26/4/24</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/TddiX8c6mIs" target="_blank" rel="noopener noreferrer">メンバーモノマネ 集 Part1</a></td>
+              <td class="date">26/6/18</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/nK8xHHNf5LA" target="_blank" rel="noopener noreferrer">メンバーモノマネ 集 Part2</a></td>
+              <td class="date">26/7/26</td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">メンバーモノマネ 集 Part3</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/gcs8gay6K1c" target="_blank" rel="noopener noreferrer">間違えちゃった 集 Part1</a></td>
+              <td class="date">26/7/3</td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/aBauGpvlAt4" target="_blank" rel="noopener noreferrer">間違えちゃった 集 Part2</a></td>
+              <td class="date">26/7/26</td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">間違えちゃった 集 Part3</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><a href="https://youtu.be/KL9UjCrBKVA" target="_blank" rel="noopener noreferrer">「VIVANT」集</a></td>
+              <td class="date">26/11/8</td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">ラーメン部 集 Part1</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">同期集「2期ドラ3編」Part1</span></td>
+              <td class="date"></td>
+            </tr>
+            <tr>
+              <td class="title"><span class="unlinked">同期集「2期ドラ3編」Part2</span></td>
+              <td class="date"></td>
             </tr>
           </tbody>
         </table>
@@ -157,7 +489,6 @@
       <a class="back-link" href="./">← DATABASEトップへ戻る</a>
     </section>
   </main>
-
   <footer>
     <div class="footer-inner">
       <span>4846 DATABASE</span>
