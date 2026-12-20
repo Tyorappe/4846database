@@ -173,7 +173,7 @@
 <tr><td class="no">28</td><td class="date" data-date="2026-02-01">26/2/1</td>
 <td class="title"><a href="https://youtu.be/3L6TdfD9Csc" rel="noopener noreferrer" target="_blank">大塚七海 集 Part2</a></td>
 </tr>
-<tr><td class="no">29</td><td class="date scheduled-date" data-date="2026-12-25" data-publish-at="2026-12-25T21:00:00+09:00">12/25</td>
+<tr><td class="no">29</td><td class="date scheduled-date" data-date="2026-12-25" data-publish-at="2026-12-25T21:00:00+09:00" data-published-label="26/12/25" data-scheduled-label="26/12/25公開予定">26/12/25公開予定</td>
 <td class="title"><a aria-disabled="true" class="scheduled-link" data-publish-at="2026-12-25T21:00:00+09:00" href="https://youtu.be/8xgk8dLCsM0" rel="noopener noreferrer" tabindex="-1" target="_blank">喜多花恵 集 Part1</a></td>
 <tr><td class="no">30</td><td class="date" data-date=""></td>
 <td class="title"><span class="unlinked">喜多花恵 集 Part2</span></td>
@@ -406,7 +406,19 @@
 </div>
 </footer>
 <script>
-    // 追加日が今日から1か月以内なら、日付を赤字・太字・下線で強調する。
+    // 追加日は全て yy/m/d 形式で表示する。
+    // 公開予定項目は、指定時刻までは「公開予定」、時刻以降は通常の日付に切り替える。
+    function updateScheduledDates() {
+      const now = Date.now();
+      document.querySelectorAll("td.date[data-publish-at]").forEach((cell) => {
+        const publishAt = new Date(cell.dataset.publishAt).getTime();
+        const isPublished = Number.isFinite(publishAt) && now >= publishAt;
+        cell.textContent = isPublished
+          ? cell.dataset.publishedLabel
+          : cell.dataset.scheduledLabel;
+      });
+    }
+
     function updateRecentDates() {
       const today = new Date();
       const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
@@ -426,7 +438,6 @@
       });
     }
 
-    // 予約公開時刻（日本時間）を過ぎたらリンクを有効化する。
     function updateScheduledLinks() {
       const now = Date.now();
       document.querySelectorAll("a.scheduled-link[data-publish-at]").forEach((link) => {
@@ -446,13 +457,14 @@
       });
     }
 
-    function updatePageDatesAndLinks() {
+    function updatePage() {
+      updateScheduledDates();
       updateRecentDates();
       updateScheduledLinks();
     }
 
-    updatePageDatesAndLinks();
-    setInterval(updatePageDatesAndLinks, 30 * 1000);
+    updatePage();
+    setInterval(updatePage, 30 * 1000);
 </script>
 </body>
 </html>
