@@ -56,7 +56,10 @@
       nav { gap: 12px 18px; } .hero { padding: 48px 20px; } main { padding-top: 34px; }
       th, td { padding: 12px 14px; }
     }
-  </style>
+  
+    .scheduled-link.is-pending { color: var(--muted) !important; cursor: not-allowed; pointer-events: none; text-decoration: none; }
+    .scheduled-link.is-live { color: var(--accent) !important; cursor: pointer; pointer-events: auto; }
+    </style>
 </head>
 <body>
 <header class="site-header">
@@ -170,8 +173,8 @@
 <tr><td class="no">28</td><td class="date" data-date="2026-02-01">26/2/1</td>
 <td class="title"><a href="https://youtu.be/3L6TdfD9Csc" rel="noopener noreferrer" target="_blank">大塚七海 集 Part2</a></td>
 </tr>
-<tr><td class="no">29</td><td class="date" data-date="2026-12-21">26/12/21</td>
-<td class="title"><a href="https://youtu.be/8xgk8dLCsM0" rel="noopener noreferrer" target="_blank">喜多花恵 集 Part1</a></td>
+<tr><td class="no">29</td><td class="date scheduled-date" data-date="2026-12-25" data-publish-at="2026-12-25T21:00:00+09:00">12/25</td>
+<td class="title"><a aria-disabled="true" class="scheduled-link" data-publish-at="2026-12-25T21:00:00+09:00" href="https://youtu.be/8xgk8dLCsM0" rel="noopener noreferrer" tabindex="-1" target="_blank">喜多花恵 集 Part1</a></td>
 <tr><td class="no">30</td><td class="date" data-date=""></td>
 <td class="title"><span class="unlinked">喜多花恵 集 Part2</span></td>
 </tr>
@@ -404,7 +407,6 @@
 </footer>
 <script>
     // 追加日が今日から1か月以内なら、日付を赤字・太字・下線で強調する。
-    // 日付は毎分再判定するため、ページを開いたままでも期間経過後に通常表示へ戻る。
     function updateRecentDates() {
       const today = new Date();
       const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
@@ -424,8 +426,33 @@
       });
     }
 
-    updateRecentDates();
-    setInterval(updateRecentDates, 60 * 1000);
-  </script>
+    // 予約公開時刻（日本時間）を過ぎたらリンクを有効化する。
+    function updateScheduledLinks() {
+      const now = Date.now();
+      document.querySelectorAll("a.scheduled-link[data-publish-at]").forEach((link) => {
+        const publishAt = new Date(link.dataset.publishAt).getTime();
+        const isLive = Number.isFinite(publishAt) && now >= publishAt;
+
+        link.classList.toggle("is-pending", !isLive);
+        link.classList.toggle("is-live", isLive);
+
+        if (isLive) {
+          link.removeAttribute("aria-disabled");
+          link.removeAttribute("tabindex");
+        } else {
+          link.setAttribute("aria-disabled", "true");
+          link.setAttribute("tabindex", "-1");
+        }
+      });
+    }
+
+    function updatePageDatesAndLinks() {
+      updateRecentDates();
+      updateScheduledLinks();
+    }
+
+    updatePageDatesAndLinks();
+    setInterval(updatePageDatesAndLinks, 30 * 1000);
+</script>
 </body>
 </html>
